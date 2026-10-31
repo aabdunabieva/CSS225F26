@@ -1,0 +1,111 @@
+#Ainazik Abdunabieva
+#10.31.26
+# Description: Prints Hello World 100 times
+# Problem 1
+count = 0  # Keeps track of how many times the loop runs
+
+while count < 100:  # Repeats the loop as long as count is less than 100
+    print("Hello World")
+    count = count + 1  # Adds 1 each time to prevent an infinite loop
+# Problem 2
+# Description: Prints numbers and their squares
+
+numbers = [12, 10, 32, 3, 66, 17, 42, 99, 20]
+
+# Part A: Prints each number
+for number in numbers:
+    print(number)
+
+# Part B: Prints each number and its square
+for number in numbers:
+    print(number, number ** 2)
+
+#problem 3
+# Description: Draws a regular polygon
+import turtle
+
+t = turtle.Turtle()
+number_of_sides = int(input("How many sides do you want?"))
+length = int(input("How long do you want?"))
+color = input("What color do you want?")
+color_of_polygon = input("What color do you want?")
+
+t.color(color)
+t.fillcolor(color_of_polygon)
+t.begin_fill()
+
+for i in range(number_of_sides):
+    t.forward(length)
+    t.left(360 / number_of_sides)
+
+t.end_fill()
+turtle.done()
+
+# Problem 4
+for number in range(1, 51):
+
+    if number % 3 == 0 and number % 5 == 0:
+        print("Divisible by both")
+
+    elif number % 3 == 0:
+        print("Divisible by three")
+
+    elif number % 5 == 0:
+        print("Divisible by five")
+
+    else:
+        print(number)
+        #problem 5
+import turtle
+
+t = turtle.Turtle()
+t.speed(3)
+
+# The stem
+t.color("green")
+t.begin_fill()
+t.forward(20)
+t.left(90)
+t.forward(200)
+t.left(90)
+t.forward(20)
+t.left(90)
+t.forward(200)
+t.end_fill()
+# End of the stem
+t.penup()
+t.goto(10, 300)
+t.pendown()
+
+# Start petals
+def draw_petal():
+    t.begin_fill()
+    t.circle(29)  # Petal radius
+    t.end_fill()
+
+# Loop for 5 petals
+t.color("hotpink")
+t.penup()
+t.goto(-30, 270)
+t.pendown()
+for i in range(5):
+    draw_petal()
+    t.penup()
+    t.forward(60)
+    t.left(72)
+    t.pendown()
+
+# End petals
+# Start center flower
+t.penup()
+t.goto(10, 220)
+t.pendown()
+t.color("yellow")
+t.begin_fill()
+t.left(90)
+t.circle(20)
+t.end_fill()
+t.color("red")
+
+# End center
+turtle.done()
