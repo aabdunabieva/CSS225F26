@@ -1,25 +1,41 @@
 # Ainazik Abdunabieva
-# November 27, 2026
-# Connect the five chapters of Aizat's adventure
+# CSS 225 Final Project
+# Main program
 
+from player import Player
 from chapter1 import chapter1
 from chapter2 import chapter2
 from chapter3 import chapter3
 from chapter4 import chapter4
 from chapter5 import chapter5
 
-# Each chapter returns the number of the next chapter.
-current = 1
-while current != 0:
-    if current == 1:
-        current = chapter1()
-    elif current == 2:
-        current = chapter2()
-    elif current == 3:
-        current = chapter3()
-    elif current == 4:
-        current = chapter4()
-    elif current == 5:
-        current = chapter5()
 
-print("The End")
+def main():
+    player = Player("Aizat")
+
+    print("Welcome to Aizat's Adventure!")
+    print("Help Aizat discover her family's secret.")
+
+    # Each chapter returns the number of the next chapter.
+    while player.current_chapter != 0:
+        if player.current_chapter == 1:
+            player.current_chapter = chapter1(player)
+
+        elif player.current_chapter == 2:
+            player.current_chapter = chapter2(player)
+
+        elif player.current_chapter == 3:
+            player.current_chapter = chapter3(player)
+
+        elif player.current_chapter == 4:
+            player.current_chapter = chapter4(player)
+
+        elif player.current_chapter == 5:
+            player.current_chapter = chapter5(player)
+
+    print("\nCongratulations! You completed the adventure.")
+    print("The End")
+
+
+if __name__ == "__main__":
+    main()
